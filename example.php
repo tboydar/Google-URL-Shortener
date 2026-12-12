@@ -1,9 +1,10 @@
 <?php
-	require_once("GoogleURL.php");
-	$url = new GoogleURL('REMOVED_LEAKED_GOOGLE_API_KEY_000000000');
-	echo $url->shorten("http://support.mozilla.com/en-US/kb/Keyboard%20shortcuts"), '<br/>';
-	echo $url->expand($url->shorten("http://support.mozilla.com/en-US/kb/Keyboard%20shortcuts")),'<br/>';
-	echo $url->getLongUrlCliks(), "<br/>";
-	echo $url->getShortUrlClicks(), "<br/>";
+// The API is retired. This example is deliberately offline.
+require_once __DIR__ . '/GoogleURL.php';
 
-?>
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+echo "Historical Google URL Shortener example. No request was sent.\n";
