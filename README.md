@@ -12,3 +12,17 @@ php example.php
 ```
 
 [The command-line example](example.php) loads the class and prints a status message. It makes no requests and needs no credentials.
+
+## Inspect the legacy response shape without making a request
+
+The client calls [`json_decode`](https://www.php.net/manual/en/function.json-decode.php) without requesting associative arrays. This standalone PHP example uses a synthetic response to show why the wrapper reads properties with `->`.
+
+```sh
+php -r '
+$data = json_decode("{\"analytics\":{\"allTime\":{\"longUrlClicks\":12,\"shortUrlClicks\":5}}}");
+echo $data->analytics->allTime->longUrlClicks, " / ",
+     $data->analytics->allTime->shortUrlClicks, PHP_EOL;
+'
+```
+
+The output is `12 / 5`. In [the wrapper](GoogleURL.php), `getLongUrlCliks()` uses the first field and `getShortUrlClicks()` uses the second. The spelling `Cliks` matches this revision. Both methods depend on the short URL stored by a preceding `shorten()` or `expand()` call. The example above bypasses that state and needs no API key.
